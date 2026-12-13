@@ -1,0 +1,19 @@
+# nonprofit-event-recovery
+
+> Signed nonprofit platform events become durable receipt, reminder, and reporting tasks with inspectable recovery.
+
+## What this repository proves
+
+User outcome: A typed signed-webhook service that routes nonprofit events into durable tasks and exposes delivery recovery.
+Use case: nonprofit event recovery
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: python
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `BASE_URL = "https://api.infrai.cc"`
+
+Infrai capabilities used: account.webhooks.register, account.webhooks.deliveries, queue.publish, queue.dlq.redrive
+Runnable entry points: see README.md
+Verification sources: `tests/test_event_router.py`, `tests/test_infrai_client.py`, `tests/test_receipt_service.py`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
